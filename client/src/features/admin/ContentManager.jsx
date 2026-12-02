@@ -4,6 +4,21 @@ import { HiPlus, HiPencilSquare, HiTrash, HiXMark, HiMagnifyingGlass, HiEllipsis
 import ImageUploadField from '../../components/admin/ImageUploadField.jsx';
 import MultiImageUploadField from '../../components/admin/MultiImageUploadField.jsx';
 
+function singularize(title) {
+  if (!title) return 'Item';
+  if (title.endsWith('ies')) return `${title.slice(0, -3)}y`;
+  if (title.endsWith('s')) return title.slice(0, -1);
+  return title;
+}
+
+function getSearchableText(val) {
+  if (val == null) return '';
+  if (typeof val === 'object') {
+    return val.name || val.title || val.slug || '';
+  }
+  return String(val);
+}
+
 function ActionDropdown({ onEdit, onDelete }) {
   const [open, setOpen] = useState(false);
   return (
@@ -68,9 +83,9 @@ export default function ContentManager({
 
     if (search) {
       const lowerSearch = search.toLowerCase();
-      list = list.filter(item => 
-        Object.values(item).some(val => 
-          String(val).toLowerCase().includes(lowerSearch)
+      list = list.filter(item =>
+        Object.values(item).some(val =>
+          getSearchableText(val).toLowerCase().includes(lowerSearch)
         )
       );
     }
@@ -162,7 +177,16 @@ export default function ContentManager({
     setEditingItem(item);
     const formData = {};
     formFields.forEach((field) => {
-      formData[field.key] = item[field.key] ?? defaultForm[field.key] ?? '';
+      let val = item[field.key];
+      // Unwrap populated Mongoose documents (e.g., categoryId/brandId populated as { _id, name })
+      if (val && typeof val === 'object' && !Array.isArray(val) && '_id' in val) {
+        val = val._id;
+      }
+      // Coerce booleans so select options ('true'/'false') match reliably
+      if (typeof val === 'boolean') {
+        val = String(val);
+      }
+      formData[field.key] = val ?? defaultForm[field.key] ?? '';
     });
     setForm(formData);
     setDirty(false);
@@ -325,7 +349,7 @@ export default function ContentManager({
         <div className="modal-backdrop" onClick={closeModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '560px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-              <h3 style={{ fontSize: '1.125rem' }}>{editingItem ? 'Edit' : 'Create'} {title.replace(/s$/, '')}</h3>
+              <h3 style={{ fontSize: '1.125rem' }}>{editingItem ? 'Edit' : 'Create'} {singularize(title)}</h3>
               <button className="btn btn-ghost btn-sm" onClick={closeModal}><HiXMark /></button>
             </div>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

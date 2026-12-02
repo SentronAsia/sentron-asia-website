@@ -30,6 +30,8 @@
   --color-bg: oklch(0.985 0.002 240);
   --color-surface: oklch(0.97 0.003 240);
   --color-surface-elevated: oklch(1 0 0);
+  --color-surface-hover: oklch(0.94 0.006 230);
+  --color-surface-card: oklch(0.985 0.004 220);
 
   --color-text: oklch(0.18 0.02 230);
   --color-text-secondary: oklch(0.40 0.02 230);
@@ -94,6 +96,8 @@
   --color-bg: oklch(0.17 0.027 225);
   --color-surface: oklch(0.21 0.03 225);
   --color-surface-elevated: oklch(0.25 0.032 225);
+  --color-surface-hover: oklch(0.27 0.032 225);
+  --color-surface-card: oklch(0.22 0.03 225);
 
   --color-text: oklch(0.93 0.01 90);
   --color-text-secondary: oklch(0.75 0.015 200);

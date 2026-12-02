@@ -5,17 +5,93 @@
 /* ---- Login Page ---- */
 .admin-login-page {
   min-height: 100dvh;
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-  background: var(--color-bg);
+  padding: 4.5rem 1rem 2rem;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, oklch(0.66 0.117 203 / 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 85% 90%, oklch(0.38 0.072 208 / 0.06) 0%, transparent 60%),
+    var(--color-bg);
+}
+
+[data-theme="dark"] .admin-login-page {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, oklch(0.68 0.14 160 / 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 85% 90%, oklch(0.72 0.12 195 / 0.08) 0%, transparent 60%),
+    var(--color-bg);
+}
+
+.admin-login-top-bar {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-login-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color 200ms ease, transform 200ms ease;
+}
+
+.admin-login-back-link:hover {
+  color: var(--color-accent);
+  transform: translateX(-2px);
+}
+
+.admin-login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.admin-login-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.admin-login-brand-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .admin-login-card {
   width: 100%;
   max-width: 420px;
   padding: 2rem;
+}
+
+.admin-login-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.admin-login-title {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.admin-login-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-top: 0.35rem;
 }
 
 /* ---- Admin Alert ---- */

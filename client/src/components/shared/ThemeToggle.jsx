@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 import { HiSun, HiMoon } from 'react-icons/hi2';
+import useTheme from '../../hooks/useTheme.js';
 
 export default function ThemeToggle() {
-  const isDark = typeof document !== 'undefined' &&
-    document.documentElement.getAttribute('data-theme') === 'dark';
+  const { isDark } = useTheme();
 
   const toggle = useCallback(() => {
     const html = document.documentElement;

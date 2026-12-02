@@ -109,8 +109,14 @@ export default function DownloadsPage() {
               );
             })
           ) : (
-            <div style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: '3rem' }}>
-              <p>No documents available at this time.</p>
+            <div className="empty-state glass-card-light">
+              <div className="empty-state-icon-wrap">
+                <HiDocumentText className="empty-state-icon" />
+              </div>
+              <p className="empty-state-title">No Documents Available</p>
+              <p className="empty-state-text">
+                Product brochures, datasheets, and manuals will be listed here when uploaded.
+              </p>
             </div>
           )}
         </div>

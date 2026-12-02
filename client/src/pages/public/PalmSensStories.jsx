@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { HiArrowLeft, HiBeaker } from 'react-icons/hi2';
 import SEOHead from '../../components/shared/SEOHead.jsx';
 import ScrollReveal from '../../components/shared/ScrollReveal.jsx';
 import { fetchBrandById, fetchShowcaseStories } from '../../api/services';
@@ -29,6 +30,12 @@ export default function PalmSensStories() {
       <section className="products-page-header">
         <div className="container">
           <ScrollReveal>
+            <Link to="/innovations" className="product-back-link">
+              <HiArrowLeft /> All Brands
+            </Link>
+            <div>
+              <span className="page-header-badge">Research Showcase</span>
+            </div>
             {brand?.data?.logo && (
               <img src={brand.data.logo} alt={brand.data.name} style={{ height: 64, marginBottom: '1rem', objectFit: 'contain' }} />
             )}
@@ -44,75 +51,84 @@ export default function PalmSensStories() {
             <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem' }}>
               <div className="spinner spinner-lg" />
             </div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(4rem, 8vw, 6rem)' }}>
-              {stories?.data?.map((story, i) => (
-                <ScrollReveal key={story._id} delay={i * 100}>
-                  <div className={`story-section ${i % 2 !== 0 ? 'story-section--reverse' : ''}`} style={{ alignItems: 'center' }}>
-                    
-                    {/* Image Column */}
-                    {story.imageUrl && (
-                      <div className="glass-image-frame" style={{ flex: 1 }}>
-                        <img 
-                          src={story.imageUrl} 
-                          alt={story.title} 
-                          className="story-image" 
-                          loading="lazy" 
-                          style={{ width: '100%', height: 'auto', borderRadius: 'var(--radius-lg)' }}
-                        />
-                      </div>
-                    )}
-                    
-                    {/* Text Column */}
-                    <div className="story-content" style={{ flex: 1 }}>
-                      <h2 style={{ fontSize: '2rem', marginBottom: '1rem', color: 'var(--color-primary)' }}>
-                        {story.title}
-                      </h2>
-                      
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem', padding: '1rem', background: 'var(--color-surface)', borderRadius: 'var(--radius-md)' }}>
-                        {story.researcherName && (
-                          <div style={{ display: 'flex', gap: '0.5rem' }}>
-                            <span style={{ fontWeight: 600, color: 'var(--color-text-secondary)', minWidth: '120px' }}>Researcher:</span>
-                            <span>{story.researcherName}</span>
-                          </div>
-                        )}
-                        {story.institution && (
-                          <div style={{ display: 'flex', gap: '0.5rem' }}>
-                            <span style={{ fontWeight: 600, color: 'var(--color-text-secondary)', minWidth: '120px' }}>Institution:</span>
-                            <span>{story.institution}</span>
-                          </div>
-                        )}
-                        {story.studyTitle && (
-                          <div style={{ display: 'flex', gap: '0.5rem' }}>
-                            <span style={{ fontWeight: 600, color: 'var(--color-text-secondary)', minWidth: '120px' }}>Study:</span>
-                            <span>{story.studyTitle}</span>
-                          </div>
-                        )}
-                        {story.applicationField && (
-                          <div style={{ display: 'flex', gap: '0.5rem' }}>
-                            <span style={{ fontWeight: 600, color: 'var(--color-text-secondary)', minWidth: '120px' }}>Field:</span>
-                            <span><span className="badge badge-primary">{story.applicationField}</span></span>
-                          </div>
-                        )}
-                      </div>
-
-                      {story.abstract && (
-                        <div>
-                          <h4 style={{ marginBottom: '0.5rem', color: 'var(--color-text-secondary)' }}>Abstract</h4>
-                          <p style={{ lineHeight: 1.7, color: 'var(--color-text-muted)' }}>{story.abstract}</p>
+          ) : stories?.data?.length > 0 ? (
+            <div className="story-list">
+              {stories.data.map((story, i) => {
+                const mediaSrc = story.imageUrl || story.coverImage;
+                return (
+                  <ScrollReveal key={story._id} delay={i * 100}>
+                    <div className={`story-section ${i % 2 !== 0 ? 'story-section--reverse' : ''}`}>
+                      {/* Image Column */}
+                      {mediaSrc && (
+                        <div className="glass-image-frame story-media-frame">
+                          <img
+                            src={mediaSrc}
+                            alt={story.title}
+                            className="story-image"
+                            loading="lazy"
+                          />
                         </div>
                       )}
-                      
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))}
 
-              {!isLoading && (!stories?.data || stories.data.length === 0) && (
-                <div style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: '2rem' }}>
-                  <p>No research showcases available for this brand yet.</p>
-                </div>
-              )}
+                      {/* Text Column */}
+                      <div className="story-content" style={!mediaSrc ? { gridColumn: '1 / -1' } : undefined}>
+                        <h2 className="story-title-heading">{story.title}</h2>
+
+                        {(story.researcherName || story.institution || story.studyTitle || story.applicationField) && (
+                          <div className="story-meta-card">
+                            {story.researcherName && (
+                              <div className="story-meta-row">
+                                <span className="story-meta-label">Researcher:</span>
+                                <span className="story-meta-value">{story.researcherName}</span>
+                              </div>
+                            )}
+                            {story.institution && (
+                              <div className="story-meta-row">
+                                <span className="story-meta-label">Institution:</span>
+                                <span className="story-meta-value">{story.institution}</span>
+                              </div>
+                            )}
+                            {story.studyTitle && (
+                              <div className="story-meta-row">
+                                <span className="story-meta-label">Study:</span>
+                                <span className="story-meta-value">{story.studyTitle}</span>
+                              </div>
+                            )}
+                            {story.applicationField && (
+                              <div className="story-meta-row">
+                                <span className="story-meta-label">Field:</span>
+                                <span className="story-meta-value">
+                                  <span className="badge badge-primary">{story.applicationField}</span>
+                                </span>
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        {story.abstract && (
+                          <div>
+                            <h4 className="story-abstract-heading">Abstract</h4>
+                            <p className="story-abstract-text">{story.abstract}</p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="empty-state glass-card-light">
+              <div className="empty-state-icon-wrap">
+                <HiBeaker className="empty-state-icon" />
+              </div>
+              <p className="empty-state-title">No Research Showcases Yet</p>
+              <p className="empty-state-text">
+                No research showcases are currently available for this brand.
+              </p>
+              <Link to="/innovations" className="btn btn-outline btn-sm" style={{ marginTop: '0.5rem' }}>
+                <HiArrowLeft /> Explore Other Brands
+              </Link>
             </div>
           )}
         </div>

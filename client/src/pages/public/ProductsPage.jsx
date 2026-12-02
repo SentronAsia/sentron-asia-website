@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { HiMagnifyingGlass, HiXMark, HiBeaker } from 'react-icons/hi2';
 import SEOHead from '../../components/shared/SEOHead.jsx';
 import ScrollReveal from '../../components/shared/ScrollReveal.jsx';
@@ -9,6 +9,7 @@ import { fetchProducts, fetchCategories, fetchBrands } from '../../api/services'
 
 export default function ProductsPage() {
   const { categoryId } = useParams();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const query = searchParams.get('q') || '';
@@ -39,17 +40,27 @@ export default function ProductsPage() {
     } else {
       params.delete(key);
     }
+    // Clear route :categoryId so searchParams category changes or clearing actually take effect
+    if (key === 'category' && categoryId) {
+      const qs = params.toString();
+      navigate(qs ? `/products?${qs}` : '/products');
+      return;
+    }
     setSearchParams(params);
   };
 
   const handleSearch = (e) => {
     e.preventDefault();
-    updateFilter('q', searchInput);
+    updateFilter('q', searchInput.trim());
   };
 
   const clearAllFilters = () => {
-    setSearchParams({});
     setSearchInput('');
+    if (categoryId) {
+      navigate('/products');
+    } else {
+      setSearchParams({});
+    }
   };
 
   const hasFilters = query || selectedCategory || selectedBrand;
@@ -81,7 +92,11 @@ export default function ProductsPage() {
                 type="search"
                 placeholder="Search products..."
                 value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setSearchInput(next);
+                  if (!next && query) updateFilter('q', '');
+                }}
                 className="form-input"
                 id="product-search"
                 style={{ paddingLeft: '2.75rem' }}
@@ -177,10 +192,18 @@ export default function ProductsPage() {
               )}
 
               {!isLoading && products?.data?.length === 0 && (
-                <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--color-text-muted)' }}>
-                  <p>No products found matching your criteria.</p>
+                <div className="empty-state glass-card-light">
+                  <div className="empty-state-icon-wrap">
+                    <HiBeaker className="empty-state-icon" />
+                  </div>
+                  <p className="empty-state-title">No Products Found</p>
+                  <p className="empty-state-text">
+                    {hasFilters
+                      ? 'No products match your active filters or search query.'
+                      : 'Products will appear here once added to the catalogue.'}
+                  </p>
                   {hasFilters && (
-                    <button className="btn btn-outline btn-sm" style={{ marginTop: '1rem' }} onClick={clearAllFilters}>
+                    <button className="btn btn-outline btn-sm" style={{ marginTop: '0.5rem' }} onClick={clearAllFilters}>
                       Clear all filters
                     </button>
                   )}

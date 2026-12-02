@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Link } from 'react-router-dom';
 import PageWrapper from './components/layout/PageWrapper.jsx';
 import Header from './components/layout/Header.jsx';
 import ErrorBoundary from './components/shared/ErrorBoundary.jsx';
@@ -102,9 +102,17 @@ export default function App() {
         {/* ====== 404 ====== */}
         <Route path="*" element={
           <PageWrapper>
-            <div className="section container" style={{ textAlign: 'center', minHeight: '50vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-              <h1>404</h1>
-              <p style={{ color: 'var(--color-text-muted)', marginTop: '0.5rem' }}>Page not found.</p>
+            <div className="section container not-found-page">
+              <span className="not-found-code">404</span>
+              <h2 className="not-found-title">Page Not Found</h2>
+              <p className="not-found-description">
+                The page you're looking for doesn't exist or has been moved.
+              </p>
+              <div className="not-found-actions">
+                <Link to="/" className="btn btn-accent">Go Home</Link>
+                <Link to="/products" className="btn btn-outline">Browse Products</Link>
+                <Link to="/contact" className="btn btn-outline">Contact Us</Link>
+              </div>
             </div>
           </PageWrapper>
         } />

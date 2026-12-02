@@ -41,7 +41,7 @@ export default class ErrorBoundary extends Component {
               Go to Home
             </button>
           </div>
-          {process.env.NODE_ENV === 'development' && this.state.error && (
+          {import.meta.env.DEV && this.state.error && (
             <div style={{ marginTop: '3rem', textAlign: 'left', background: 'var(--color-surface)', padding: '1rem', borderRadius: 'var(--radius-md)', maxWidth: '800px', overflowX: 'auto' }}>
               <p style={{ color: 'var(--color-danger)', fontWeight: 'bold' }}>{this.state.error.toString()}</p>
               <pre style={{ fontSize: '0.875rem', marginTop: '1rem', color: 'var(--color-text-muted)' }}>

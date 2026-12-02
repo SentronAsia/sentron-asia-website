@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { HiArrowRight } from 'react-icons/hi2';
+import { HiArrowRight, HiSparkles } from 'react-icons/hi2';
 import SEOHead from '../../components/shared/SEOHead.jsx';
 import ScrollReveal from '../../components/shared/ScrollReveal.jsx';
 import TiltCard from '../../components/shared/TiltCard.jsx';
@@ -36,9 +36,9 @@ export default function InnovationsPage() {
             <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem' }}>
               <div className="spinner spinner-lg" />
             </div>
-          ) : (
+          ) : brands?.data?.length > 0 ? (
             <div className="brands-grid">
-              {brands?.data?.map((brand, i) => (
+              {brands.data.map((brand, i) => (
                 <ScrollReveal key={brand._id} delay={i * 80}>
                   <TiltCard className="brand-card glass-card-light-hover">
                     <Link to={`/innovations/${brand._id}`} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '1rem', width: '100%' }}>
@@ -58,6 +58,16 @@ export default function InnovationsPage() {
                   </TiltCard>
                 </ScrollReveal>
               ))}
+            </div>
+          ) : (
+            <div className="empty-state glass-card-light">
+              <div className="empty-state-icon-wrap">
+                <HiSparkles className="empty-state-icon" />
+              </div>
+              <p className="empty-state-title">No Brand Innovations Yet</p>
+              <p className="empty-state-text">
+                Our featured technology partners and research showcases will appear here soon.
+              </p>
             </div>
           )}
         </div>
