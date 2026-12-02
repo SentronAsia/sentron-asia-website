@@ -175,7 +175,7 @@ export default function MediaLibrary() {
 
       {/* Edit Alt Text Modal */}
       {editingMedia && (
-        <div className="modal-backdrop" onClick={() => setEditingMedia(null)}>
+        <div className="modal-backdrop" onClick={() => setEditingMedia(null)} data-lenis-prevent>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <h3 style={{ marginBottom: '1rem' }}>Edit Alt Text</h3>
             <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginBottom: '1rem' }}>
@@ -201,7 +201,7 @@ export default function MediaLibrary() {
 
       {/* Delete Confirmation */}
       {deleteConfirm && (
-        <div className="modal-backdrop" onClick={() => setDeleteConfirm(null)}>
+        <div className="modal-backdrop" onClick={() => setDeleteConfirm(null)} data-lenis-prevent>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <h3 style={{ marginBottom: '0.75rem' }}>Delete Media</h3>
             <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1.5rem' }}>

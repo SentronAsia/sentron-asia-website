@@ -342,7 +342,7 @@ export default function DocumentsManager() {
 
       {/* Create Document Modal with Native File Upload & Auto-Detection */}
       {modalOpen && (
-        <div className="modal-backdrop" onClick={closeModal}>
+        <div className="modal-backdrop" onClick={closeModal} data-lenis-prevent>
           <div
             className="modal-content glass-card-light"
             onClick={(e) => e.stopPropagation()}
@@ -475,7 +475,7 @@ export default function DocumentsManager() {
 
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
-        <div className="modal-backdrop" onClick={() => setDeleteConfirm(null)}>
+        <div className="modal-backdrop" onClick={() => setDeleteConfirm(null)} data-lenis-prevent>
           <div className="modal-content glass-card-light" onClick={(e) => e.stopPropagation()}>
             <h3 style={{ marginBottom: '0.75rem' }}>Delete Document</h3>
             <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1.5rem' }}>

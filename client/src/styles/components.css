@@ -375,6 +375,8 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
+  overflow: hidden;
+  overscroll-behavior: contain;
   animation: fade-in 200ms ease;
 }
 
@@ -384,8 +386,32 @@
   box-shadow: var(--shadow-xl);
   max-width: 480px;
   width: 100%;
+  max-height: min(88dvh, 680px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   padding: 1.5rem;
   animation: modal-enter 250ms ease;
+}
+
+@supports not (scrollbar-color: auto) {
+  .modal-content {
+    scrollbar-width: auto;
+  }
+  .modal-content::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .modal-content::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  .modal-content::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 9999px;
+  }
 }
 
 @keyframes fade-in {

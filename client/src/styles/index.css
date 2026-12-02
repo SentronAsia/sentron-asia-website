@@ -227,12 +227,43 @@ hr,
 
 /* ---- Scrollbar ---- */
 :root {
-  scrollbar-color: oklch(0.70 0.02 230) transparent;
+  --scrollbar-thumb: oklch(0.54 0.03 215);
+  --scrollbar-track: oklch(0.93 0.008 220);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   scrollbar-width: thin;
 }
 
 [data-theme="dark"] {
-  scrollbar-color: oklch(0.40 0.02 225) transparent;
+  --scrollbar-thumb: oklch(0.58 0.06 205);
+  --scrollbar-track: oklch(0.18 0.025 225);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --scrollbar-thumb: #000000;
+    --scrollbar-track: #ffffff;
+  }
+  [data-theme="dark"] {
+    --scrollbar-thumb: #ffffff;
+    --scrollbar-track: #000000;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  :root {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
 }
 
 /* ---- Reduced Motion ---- */

@@ -208,8 +208,8 @@ export default function PartnersManager() {
 
       {/* CREATE / EDIT MODAL */}
       {modalOpen && (
-        <div className="modal-backdrop" onClick={closeModal}>
-          <div className="modal-content glass-card-light" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '540px', maxHeight: '90vh', overflowY: 'auto' }}>
+        <div className="modal-backdrop" onClick={closeModal} data-lenis-prevent>
+          <div className="modal-content glass-card-light" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '540px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <h3 style={{ fontSize: '1.125rem', margin: 0 }}>{editingItem ? 'Edit Partner' : 'Add New Partner'}</h3>
               <button className="btn btn-ghost btn-sm" onClick={closeModal} aria-label="Close"><HiXMark /></button>
@@ -277,7 +277,7 @@ export default function PartnersManager() {
 
       {/* DELETE CONFIRMATION MODAL */}
       {deleteConfirm && (
-        <div className="modal-backdrop" onClick={() => setDeleteConfirm(null)}>
+        <div className="modal-backdrop" onClick={() => setDeleteConfirm(null)} data-lenis-prevent>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <h3 style={{ fontSize: '1.125rem', marginBottom: '0.75rem' }}>Confirm Delete</h3>
             <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1.5rem' }}>

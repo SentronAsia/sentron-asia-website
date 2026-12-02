@@ -178,9 +178,9 @@ export default function MultiImageUploadField({
             <div className="image-drop-content">
               <HiOutlineCloudArrowUp className="image-drop-icon" />
               <p className="image-drop-text">
-                <strong>Click to browse multiple files</strong> or drag & drop logos here
+                <strong>Click to browse multiple files</strong> or drag & drop images here
               </p>
-              <p className="image-drop-subtext">Hold Ctrl/Cmd or Shift to select multiple logos at once</p>
+              <p className="image-drop-subtext">Hold Ctrl/Cmd or Shift to select multiple images at once</p>
             </div>
           )}
         </div>

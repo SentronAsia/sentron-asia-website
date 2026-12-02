@@ -346,7 +346,7 @@ export default function ContentManager({
 
       {/* Create / Edit Modal */}
       {modalOpen && (
-        <div className="modal-backdrop" onClick={closeModal}>
+        <div className="modal-backdrop" onClick={closeModal} data-lenis-prevent>
           <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '560px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <h3 style={{ fontSize: '1.125rem' }}>{editingItem ? 'Edit' : 'Create'} {singularize(title)}</h3>
@@ -447,7 +447,7 @@ export default function ContentManager({
 
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
-        <div className="modal-backdrop" onClick={() => setDeleteConfirm(null)}>
+        <div className="modal-backdrop" onClick={() => setDeleteConfirm(null)} data-lenis-prevent>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <h3 style={{ fontSize: '1.125rem', marginBottom: '0.75rem' }}>Confirm Delete</h3>
             <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1.5rem' }}>

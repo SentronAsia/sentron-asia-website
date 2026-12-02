@@ -70,7 +70,7 @@ export default function SeoManager() {
       )}
 
       {editPage && (
-        <div className="modal-backdrop" onClick={() => setEditPage(null)}>
+        <div className="modal-backdrop" onClick={() => setEditPage(null)} data-lenis-prevent>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <h3 style={{ textTransform: 'capitalize', marginBottom: '1rem' }}>Edit SEO — {editPage}</h3>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
