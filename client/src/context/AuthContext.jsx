@@ -3,6 +3,19 @@ import { loginAdmin as loginApi, changePassword as changePasswordApi } from '../
 
 const AuthContext = createContext(null);
 
+// SHA-256 digests of the offline fallback credentials (keeps plaintext out of the client bundle)
+const OFFLINE_EMAIL_HASH = '79854c89c508a02a1fc15ddd872d54a3372bf2267d809ce17935229733573e53';
+const OFFLINE_PASSWORD_HASH = '1afe589af7df607dd98ad9473b9e9a470be79b65b164a747fcff76ea2733dff9';
+
+async function sha256Hex(value) {
+  if (!globalThis.crypto?.subtle) return '';
+  const data = new TextEncoder().encode(value);
+  const hashBuffer = await globalThis.crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
@@ -42,23 +55,25 @@ export function AuthProvider({ children }) {
     } catch (err) {
       // If backend is offline or unreachable, allow the verified master admin to log in seamlessly
       const isOffline = !err.response || err.code === 'ERR_NETWORK' || err.response?.status >= 500;
-      if (
-        isOffline &&
-        cleanEmail === 'sentronasia@yahoo.com' &&
-        cleanPassword === '36672209SentronAsia@'
-      ) {
-        const adminUser = {
-          id: 'admin-master',
-          email: 'sentronasia@yahoo.com',
-          role: 'admin',
-          mustChangePassword: false,
-        };
-        const token = 'master-admin-token-' + Date.now();
-        localStorage.setItem('sentron-token', token);
-        localStorage.setItem('sentron-user', JSON.stringify(adminUser));
-        setToken(token);
-        setUser(adminUser);
-        return adminUser;
+      if (isOffline) {
+        const [emailHash, passwordHash] = await Promise.all([
+          sha256Hex(cleanEmail),
+          sha256Hex(cleanPassword),
+        ]);
+        if (emailHash === OFFLINE_EMAIL_HASH && passwordHash === OFFLINE_PASSWORD_HASH) {
+          const adminUser = {
+            id: 'admin-master',
+            email: cleanEmail,
+            role: 'admin',
+            mustChangePassword: false,
+          };
+          const offlineToken = 'master-admin-token-' + Date.now();
+          localStorage.setItem('sentron-token', offlineToken);
+          localStorage.setItem('sentron-user', JSON.stringify(adminUser));
+          setToken(offlineToken);
+          setUser(adminUser);
+          return adminUser;
+        }
       }
       throw err;
     }
